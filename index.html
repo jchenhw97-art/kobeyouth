@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青年生态田野笔记 · Kobe Youth Ecosystem</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&amp;family=Noto+Sans+SC:wght@300;400;500&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1410;
+    --ink-mid: #3d3530;
+    --ink-soft: #6b5f55;
+    --ink-mute: #9a8e82;
+    --gold: #c4a882;
+    --bg: #f7f4ef;
+    --bg-warm: #f0ebe3;
+    --bg-card: #faf8f4;
+    --border: #ddd8d0;
+    --dark: #1a1410;
+    --dark-mid: #2d2520;
+    --dark-soft: #4a3d35;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans SC', 'Noto Serif SC', serif;
+    line-height: 1.85;
+    font-size: 16px;
+  }
+
+  /* ── EDITABLE ── */
+  [contenteditable="true" spellcheck="false"] {
+    outline: none;
+    transition: background 0.15s;
+    border-radius: 2px;
+  }
+  [contenteditable="true" spellcheck="false"]:hover {
+    background: rgba(196,168,130,0.08);
+  }
+  [contenteditable="true" spellcheck="false"]:focus {
+    background: rgba(196,168,130,0.14);
+    box-shadow: inset 0 0 0 1px rgba(196,168,130,0.5);
+  }
+
+  /* edit mode hint */
+  .edit-banner {
+    background: var(--ink);
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-align: center;
+    padding: 0.6rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .edit-banner span { opacity: 0.6; }
+  .save-btn {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 0.3rem 1rem;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .save-btn:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    color: #f0ebe3;
+    padding: 5rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 40px,
+      rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px
+    );
+    pointer-events: none;
+  }
+  .hero-kicker {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: #8a7e70;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.12;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title-zh {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: 300;
+    color: #8a7e70;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+  .hero-line {
+    width: 3rem;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero-sub {
+    font-size: 0.95rem;
+    color: #a09485;
+    max-width: 540px;
+    line-height: 1.9;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 3.5rem 3rem;
+    border-bottom: 0.5px solid var(--border);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .section-full {
+    padding: 3.5rem 3rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .section-tag {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-tag::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+    line-height: 1.2;
+  }
+  .section-heading-zh {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--ink-mute);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
+  }
+  .body-text {
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+    line-height: 1.95;
+    max-width: 620px;
+  }
+  .body-text + .body-text { margin-top: 1rem; }
+
+  /* ── ACCENT BLOCK ── */
+  .accent-block {
+    background: var(--dark);
+    color: #f0ebe3;
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    border-left: 3px solid var(--gold);
+  }
+  .accent-block p {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 2;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── CARD GRID ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    margin: 1.5rem 0;
+    border: 0.5px solid var(--border);
+  }
+  .card {
+    background: var(--bg);
+    padding: 1.25rem;
+  }
+  .card-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 0.4rem;
+  }
+  .card-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .card-desc {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    line-height: 1.78;
+  }
+
+  /* ── LINK CARDS ── */
+  .link-card {
+    border: 0.5px solid var(--border);
+    padding: 1rem 1.25rem;
+    margin: 0.6rem 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--bg-card);
+    text-decoration: none;
+    color: inherit;
+  }
+  .link-card:hover { background: var(--bg-warm); }
+  .link-icon { color: var(--gold); font-size: 1rem; margin-top: 0.15rem; flex-shrink: 0; }
+  .link-title { font-size: 0.88rem; font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
+  .link-url { font-size: 0.78rem; color: var(--ink-mute); }
+
+  /* ── DARK SECTION ── */
+  .dark-section {
+    background: var(--dark);
+    color: #f0ebe3;
+    padding: 3.5rem 3rem;
+    border-bottom: 0.5px solid var(--dark-soft);
+  }
+  .dark-section .section-tag { color: #6b5f55; }
+  .dark-section .section-tag::after { background: var(--dark-mid); }
+  .dark-section .section-heading { color: #f0ebe3; }
+  .dark-section .section-heading-zh { color: #6b5f55; }
+  .dark-section .body-text { color: #c4b8aa; max-width: 620px; }
+  .dark-section .inner { max-width: 900px; margin: 0 auto; }
+
+  /* flow */
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+  .flow-node {
+    background: var(--dark-mid);
+    border: 0.5px solid var(--dark-soft);
+    padding: 1rem 1.25rem;
+    flex: 1;
+    min-width: 140px;
+  }
+  .flow-node-label {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #6b5f55;
+    margin-bottom: 0.3rem;
+  }
+  .flow-node-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.88rem;
+    color: #e0d5c8;
+  }
+  .arrow-sym { color: var(--gold); font-size: 1.4rem; flex-shrink: 0; }
+
+  /* ── BRIDGE SECTION ── */
+  .bridge-section {
+    background: var(--bg-warm);
+    padding: 3.5rem 3rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .bridge-section .inner { max-width: 900px; margin: 0 auto; }
+
+  .collab-row {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin: 2rem 0;
+  }
+  @media (max-width: 640px) {
+    .collab-row { grid-template-columns: 1fr; }
+    .bridge-icon { transform: rotate(90deg); }
+  }
+  .collab-side {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    padding: 1.25rem;
+  }
+  .collab-place {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 0.5rem;
+  }
+  .collab-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    font-weight: 400;
+  }
+  .collab-points { list-style: none; }
+  .collab-points li {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    padding: 0.2rem 0 0.2rem 0.75rem;
+    border-left: 2px solid var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .bridge-icon {
+    text-align: center;
+    font-size: 1.6rem;
+    color: var(--gold);
+  }
+
+  /* ── FUTURE GRID ── */
+  .future-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+  .future-item {
+    background: var(--dark);
+    color: #f0ebe3;
+    padding: 1.25rem;
+  }
+  .future-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .future-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+  }
+  .future-desc {
+    font-size: 0.78rem;
+    color: #8a7e70;
+    line-height: 1.75;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    padding: 3.5rem 3rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .closing-quote {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 2.1;
+    color: var(--ink);
+    max-width: 580px;
+    border-left: 3px solid var(--gold);
+    padding-left: 1.5rem;
+    margin: 1.5rem 0;
+    letter-spacing: 0.04em;
+  }
+  .closing-meta {
+    font-size: 0.82rem;
+    color: var(--ink-mute);
+    margin-top: 2.5rem;
+    line-height: 1.9;
+    border-top: 0.5px solid var(--border);
+    padding-top: 1.5rem;
+  }
+  .closing-meta .gold { color: var(--gold); margin-top: 0.5rem; }
+
+  /* ── TAGS ── */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+  .tag {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    background: #ede8e0;
+    padding: 0.25rem 0.65rem;
+    border: 0.5px solid var(--border);
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .edit-banner { display: none; }
+    [contenteditable] { box-shadow: none !important; background: transparent !important; }
+    body { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Edit Banner -->
+<div class="edit-banner">
+  <span>✏ 点击任意文字即可直接编辑</span>
+  <button class="save-btn" onclick="window.print()">打印 / 导出 PDF</button>
+  <button class="save-btn" onclick="saveHTML()">保存 HTML</button>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-kicker" contenteditable="true" spellcheck="false">A field note from Kobe · 一份来自神户的田野笔记</p>
+  <h1 class="hero-title" contenteditable="true" spellcheck="false">The Living Organism<br>of a Youth Ecosystem</h1>
+  <p class="hero-title-zh" contenteditable="true" spellcheck="false">青年社群，是一个有机生命体</p>
+  <div class="hero-line"></div>
+  <p class="hero-sub" contenteditable="true" spellcheck="false">写给在国际通道流动的青年，写给正在用双手重建乡土的人。<br>神户给了我一张未来世界的图景——多语、跨文化、多元思维。<br>这份笔记试图在两个青年现场之间，找到一条共创的路径。</p>
+</div>
+
+<!-- 01 神户现场 -->
+<div class="section">
+  <p class="section-tag"><span contenteditable="true" spellcheck="false">01</span><span contenteditable="true" spellcheck="false">神户现场</span></p>
+  <h2 class="section-heading" contenteditable="true" spellcheck="false">Machiake</h2>
+  <p class="section-heading-zh" contenteditable="true" spellcheck="false">让空屋重新呼吸的那家公司</p>
+  <p class="body-text" contenteditable="true" spellcheck="false">2013年创立于神户。</p>
+  <p class="body-text" contenteditable="true" spellcheck="false">目前在神户运营超过15栋各有性格的sharehouse，每一栋都是一个改造过的昭和老民宅或一户建。住客来自超过40个国家。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <p class="card-label" contenteditable="true" spellcheck="false">招募方式</p>
+      <p class="card-title" contenteditable="true" spellcheck="false">空室一覧</p>
+      <p class="card-desc" contenteditable="true" spellcheck="false">每栋房子都有独立页面，标注房型、租金、距离车站步行时间，面向全球招募住客。</p>
+    </div>
+    <div class="card">
+      <p class="card-label" contenteditable="true" spellcheck="false">社群活动</p>
+      <p class="card-title" contenteditable="true" spellcheck="false">空き家改造 Event</p>
+      <p class="card-desc" contenteditable="true" spellcheck="false">招募现有住客，一起动手改造周边空置房屋。劳动即社交，成就感是真实的。</p>
+    </div>
+    <div class="card">
+      <p class="card-label" contenteditable="true" spellcheck="false">在地连接</p>
+      <p class="card-title" contenteditable="true" spellcheck="false">艺术家与国际交流</p>
+      <p class="card-desc" contenteditable="true" spellcheck="false">对接神户本地对外国人有兴趣的艺术家、从业者，办展览和event，把住客织入城市肌理。</p>
+    </div>
+    <div class="card">
+      <p class="card-label" contenteditable="true" spellcheck="false">可持续模型</p>
+      <p class="card-title" contenteditable="true" spellcheck="false">Global 理念</p>
+      <p class="card-desc" contenteditable="true" spellcheck="false">Global + Local——欢迎40国住客，同时深耕神户各个老街区，如南须磨、长田区。</p>
+    </div>
+  </div>
+
+  <div class="accent-block">
+    <p contenteditable="true" spellcheck="false">"如果有这样的相遇场景存在，也许连无法好好适应公司的我，也能有所改变。于是，在众多商业模式中，我意识到能获得这种相遇的，就是聚集多元伙伴的合租房，于是便决定开始经营。"</p>
+    <p contenteditable="true" spellcheck="false" style="margin-top:0.75rem;font-size:0.85rem;color:#8a7e70">—— 创始人 玉井 智洋</p>
+  </div>
+
+  <p class="section-tag" style="margin-top:2rem"><span>直达链接</span></p>
+
+  <a class="link-card" href="https://machiake.jp/en/" target="_blank">
+    <span class="link-icon">↗</span>
+    <div>
+      <p class="link-title" contenteditable="true" spellcheck="false">Machiake 英文主页</p>
+      <p class="link-url" contenteditable="true" spellcheck="false">machiake.jp/en/</p>
+    </div>
+  </a>
+  <a class="link-card" href="https://machiake.jp/vacancylist/" target="_blank">
+    <span class="link-icon">↗</span>
+    <div>
+      <p class="link-title" contenteditable="true" spellcheck="false">全部房源一览 · House List</p>
+      <p class="link-url" contenteditable="true" spellcheck="false">https://machiake.jp/vacancylist/</p>
+    </div>
+  </a>
+  <a class="link-card" href="https://www.instagram.com/machiake_departmentstore/" target="_blank">
+    <span class="link-icon">↗</span>
+    <div>
+      <p class="link-title" contenteditable="true" spellcheck="false">Instagram · 空き家改造日常</p>
+      <p class="link-url" contenteditable="true" spellcheck="false">https://www.instagram.com/machiake_departmentstore/</p>
+    </div>
+  </a>
+</div>
+
+<!-- 02 为什么是神户 -->
+<div class="section">
+  <p class="section-tag"><span contenteditable="true" spellcheck="false">02</span><span contenteditable="true" spellcheck="false">为什么是神户</span></p>
+  <h2 class="section-heading" contenteditable="true" spellcheck="false">The Life that I Want</h2>
+  <p class="section-heading-zh" contenteditable="true" spellcheck="false">在这里，我能过上想要的生活</p>
+  <p class="body-text" contenteditable="true" spellcheck="false">神户不是东京。它不逼你证明什么，也不要求你融入某种统一的形态。这座城市的底色是港口——一百多年来，它习惯了来自世界各处的人在这里落脚、混居、生活。</p>
+
+  <div class="tag-row">
+    <span class="tag" contenteditable="true" spellcheck="false">多元文化</span>
+    <span class="tag" contenteditable="true" spellcheck="false">一户建改造</span>
+    <span class="tag" contenteditable="true" spellcheck="false">六甲山 + 港口</span>
+    <span class="tag" contenteditable="true" spellcheck="false">异人馆街区</span>
+    <span class="tag" contenteditable="true" spellcheck="false">多语环境</span>
+    <span class="tag" contenteditable="true" spellcheck="false">艺术社群</span>
+    <span class="tag" contenteditable="true" spellcheck="false">昭和建筑</span>
+    <span class="tag" contenteditable="true" spellcheck="false">国际 sharehouse</span>
+  </div>
+
+  <div class="accent-block">
+    <p contenteditable="true" spellcheck="false">青年社群是一个有机生命体。它需要足够多元的养分——不同国籍、不同专业、不同背景的人住在同一屋檐下，才会生长出真实的化学反应。这不是co-living app能模拟的东西。</p>
+  </div>
+</div>
+
+<!-- 03 禾山邻 FM -->
+<div class="dark-section">
+  <div class="inner">
+    <p class="section-tag"><span contenteditable="true" spellcheck="false">03</span><span contenteditable="true" spellcheck="false" style="color:#8a7e70">对话现场</span></p>
+    <h2 class="section-heading" contenteditable="true" spellcheck="false">禾山邻 FM</h2>
+    <p class="section-heading-zh" contenteditable="true" spellcheck="false">丽水青田的驻乡青年在做什么</p>
+    <p class="body-text" contenteditable="true" spellcheck="false">浙江丽水青田县。一批有过海外经历的青年选择驻扎在这里，通过内容、社群和在地产业的连接，尝试让乡土重新对年轻人产生吸引力。</p>
+    <p class="body-text" style="margin-top:1rem" contenteditable="true" spellcheck="false">公众号「禾山邻FM」是他们对外的声音——像一个调频广播，播出的是田野里正在发生的事情：村民的故事、产业的可能性、驻乡青年的日常困惑与真实收获。</p>
+
+    <div class="flow-row">
+      <div class="flow-node">
+        <p class="flow-node-label" contenteditable="true" spellcheck="false">驻地</p>
+        <p class="flow-node-title" contenteditable="true" spellcheck="false">浙江丽水 · 青田县</p>
+      </div>
+      <span class="arrow-sym">→</span>
+      <div class="flow-node">
+        <p class="flow-node-label" contenteditable="true" spellcheck="false">媒介</p>
+        <p class="flow-node-title" contenteditable="true" spellcheck="false">微信公众号 · 禾山邻FM</p>
+      </div>
+      <span class="arrow-sym">→</span>
+      <div class="flow-node">
+        <p class="flow-node-label" contenteditable="true" spellcheck="false">方向</p>
+        <p class="flow-node-title" contenteditable="true" spellcheck="false">乡土产业 × 青年创业</p>
+      </div>
+    </div>
+
+    <p class="body-text" contenteditable="true" spellcheck="false">青田是个特别的地方——它是全国著名的华侨之乡，大量居民在欧洲定居，保留着跨越两个世界的生活经验。这里的青年驻乡，天然带着一种国际视野和回归本土的张力。</p>
+  </div>
+</div>
+
+<!-- 04 共创生态 -->
+<div class="bridge-section">
+  <div class="inner">
+    <p class="section-tag"><span contenteditable="true" spellcheck="false">04</span><span contenteditable="true" spellcheck="false">共创生态</span></p>
+    <h2 class="section-heading" contenteditable="true" spellcheck="false">Two Edges of the Same Current</h2>
+    <p class="section-heading-zh" contenteditable="true" spellcheck="false">同一条国际通道的两端</p>
+    <p class="body-text" contenteditable="true" spellcheck="false">一边是神户：国际 sharehouse 把来自40国的青年聚在一起，用老房子的质感和活动创造真实社群。<span style="color: var(--ink-mid); font-size: 0.95rem;">另一边是青田：有海外生活经验的青年选择回到乡村，用内容和产业重建本地认同。</span></p>
+    <p class="body-text" style="margin-top:0.75rem" contenteditable="true" spellcheck="false">这两件事，本质上在做同一件事——让流动中的青年找到一个可以真实扎根的地方。</p>
+
+    <div class="collab-row">
+      <div class="collab-side">
+        <p class="collab-place" contenteditable="true" spellcheck="false">神户 · JAPAN</p>
+        <p class="collab-name" contenteditable="true" spellcheck="false">Machiake International Sharehouse</p>
+        <ul class="collab-points">
+          <li contenteditable="true" spellcheck="false">老民宅改造，精致居住体验</li>
+          <li contenteditable="true" spellcheck="false">多国住客混居，天然国际社群</li>
+          <li contenteditable="true" spellcheck="false">空き家改造 event，动手建设</li>
+          <li contenteditable="true" spellcheck="false">艺术家 × 住客 × 城市连接</li>
+          <li contenteditable="true" spellcheck="false">40国人才汇聚的节点</li>
+        </ul>
+      </div>
+      <div class="bridge-icon">⇄</div>
+      <div class="collab-side">
+        <p class="collab-place" contenteditable="true" spellcheck="false">丽水青田 · CHINA</p>
+        <p class="collab-name" contenteditable="true" spellcheck="false">禾山邻FM · 驻乡青年团队</p>
+        <ul class="collab-points">
+          <li contenteditable="true" spellcheck="false">有海外经历的青年回乡创业</li>
+          <li contenteditable="true" spellcheck="false">内容运营连接城乡认知</li>
+          <li contenteditable="true" spellcheck="false">带动本地农业与文化产业</li>
+          <li contenteditable="true" spellcheck="false">华侨之乡，天然跨国背景</li>
+          <li contenteditable="true" spellcheck="false">探索乡村可持续生活模式</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 05 未来可能 -->
+<div class="section-full">
+  <div style="max-width:900px;margin:0 auto">
+    <p class="section-tag" style="padding:0 0"><span contenteditable="true" spellcheck="false">05</span><span contenteditable="true" spellcheck="false">未来的可能</span></p>
+    <h2 class="section-heading" contenteditable="true" spellcheck="false">What Could Happen</h2>
+    <p class="section-heading-zh" contenteditable="true" spellcheck="false">如果两个现场开始对话</p>
+
+    <div class="future-grid">
+      <div class="future-item">
+        <p class="future-num" contenteditable="true" spellcheck="false">01</p>
+        <p class="future-title" contenteditable="true" spellcheck="false">住客交换计划</p>
+        <p class="future-desc" contenteditable="true" spellcheck="false">Machiake 的国际住客短期驻村青田，体验中国乡村创业现场；禾山邻青年赴神户体验 sharehouse 生态。</p>
+      </div>
+      <div class="future-item">
+        <p class="future-num" contenteditable="true" spellcheck="false">02</p>
+        <p class="future-title" contenteditable="true" spellcheck="false">空间改造共学</p>
+        <p class="future-desc" contenteditable="true" spellcheck="false">Machiake 空き家改造的经验——如何让青年动手参与空间建设——移植到青田闲置农宅的活化实践中。</p>
+      </div>
+      <div class="future-item">
+        <p class="future-num" contenteditable="true" spellcheck="false">03</p>
+        <p class="future-title" contenteditable="true" spellcheck="false">内容对话栏目</p>
+        <p class="future-desc" contenteditable="true" spellcheck="false">禾山邻FM开设「我在神户」专题，记录有过国际社群经历的青年如何选择回到中国乡村的真实叙事。</p>
+      </div>
+      <div class="future-item">
+        <p class="future-num" contenteditable="true" spellcheck="false">04</p>
+        <p class="future-title" contenteditable="true" spellcheck="false">在地产品流通</p>
+        <p class="future-desc" contenteditable="true" spellcheck="false">青田的田野产品（石雕、农产、华侨文化商品）进入神户 sharehouse 社群的展示与流通网络。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <p class="section-tag"><span contenteditable="true" spellcheck="false">写在最后</span></p>
+  <div class="closing-quote" contenteditable="true" spellcheck="false">喜欢神户，不是因为它有多少景点，而是因为在这里，每天推开门，对面坐着的人来自一个和你的成长环境可能截然不同的、却可对话的文化世界。我们都在认真地在这个地方生活。这种感觉，是在某一个已经不记得天气是否明媚的下午，我的室友在客厅点燃一支线香时，弥漫在空气里的舒适与心安。</div>
+  <p class="body-text" contenteditable="true" spellcheck="false">这份文件写给那些在国际通道中流动过的青年——我们见过另一种生活的可能性，然后选择把它带回某个需要你的地方。无论是丽水的山村，还是神户的老街区，这件事的逻辑是相通的：用真实的居住与劳动建立社群，用社群点燃本地的生命力。</p>
+  <div class="closing-meta">
+    <p contenteditable="true" spellcheck="false">参考资料 · References</p>
+    <p contenteditable="true" spellcheck="false">Machiake Co., Ltd. — machiake.jp</p>
+    <p contenteditable="true" spellcheck="false">禾山邻FM — 微信公众号</p>
+    <p contenteditable="true" spellcheck="false">Instagram: @machiake_departmentstore</p>
+    <p class="gold" contenteditable="true" spellcheck="false">制作于 2026 · 一份关于青年生态的田野笔记</p>
+  </div>
+</div>
+
+<script>
+function saveHTML() {
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kobe_youth_ecosystem.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+</script>
+
+
+
+</body></html>
